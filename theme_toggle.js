@@ -8,3 +8,13 @@ if (btn) {
 function qs(selector, root = document) {
   return root.querySelector(selector);
 }
+
+function throttle(fn, limit = 200) {
+  let waiting = false;
+  return (...args) => {
+    if (waiting) return;
+    fn(...args);
+    waiting = true;
+    setTimeout(() => (waiting = false), limit);
+  };
+}
