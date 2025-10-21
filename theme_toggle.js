@@ -4,3 +4,7 @@ if (btn) {
     document.documentElement.classList.toggle("dark");
   });
 }
+
+function qs(selector, root = document) {
+  return root.querySelector(selector);
+}
